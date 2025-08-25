@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Color Change</title>
+</head>
+<body>
+    <h1>Press Start to change colors</h1>
+    <h2>Press Stop to end it</h2>
+    <button id="btn1">Start</button>
+    <button id="btn2">Stop</button>
+</body>
+<script>
+    function getRandomColor(){
+       return  `rgb(${Math.floor(Math.random()*256)},
+        ${Math.floor(Math.random()*256)},
+        ${Math.floor(Math.random()*256)}`
+    };
+    let IntervalID;
+    document.querySelector('#btn1').addEventListener('click',function(){
+        console.log("Colors are changing");
+        IntervalID=setInterval(function(){
+            document.body.style.backgroundColor=getRandomColor();
+        },1000);
+    });
+    document.querySelector('#btn2').addEventListener('click',function(){
+        console.log("Stooped it");
+        clearInterval(IntervalID);
+    })
+            
+</script>
+</html>
